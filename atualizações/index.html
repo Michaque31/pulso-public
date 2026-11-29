@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3a8a">
+<meta name="description" content="Pulso: as notícias dos seus sites favoritos num só feed.">
+<title>Pulso: as suas notícias, num só lugar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b3a8a'/%3E%3Cpath d='M12 55h20l10-28 16 48 10-20h20' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--h:222;--fs:16px;--bg:#f2f4f8;--sf:#fff;--ink:#101a33;--mu:#5d6785;--ln:#dde2ee;--ac:hsl(var(--h) 62% 36%);--ai:#fff;--so:hsl(var(--h) 60% 94%);--wn:#b4380b;--sh:0 1px 2px rgba(16,26,51,.06),0 6px 18px rgba(16,26,51,.05);--sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Source Serif 4',Georgia,serif;--g:14px}
+:root[data-t=dark]{--bg:#0b1020;--sf:#141b30;--ink:#e8ecf8;--mu:#98a2c3;--ln:#242d49;--ac:hsl(var(--h) 90% 76%);--ai:#0b1020;--so:hsl(var(--h) 30% 19%);--wn:#ff9a6b;--sh:none}
+:root[data-d=compact]{--g:8}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.app{max-width:1040px;margin:0 auto;padding:0 16px 110px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--ln)}
+.row{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.35em;letter-spacing:-.02em;margin-right:auto}
+.logo svg{width:30px;height:30px;color:var(--ac)}
+.ib{border:1px solid var(--ln);background:var(--sf);width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--so)}.ib.on{background:var(--so);color:var(--ac);border-color:var(--ac)}
+.spin svg{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.sr{position:relative;margin-top:10px}.sr input{width:100%;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:0 14px 0 40px}
+.sr svg{position:absolute;left:12px;top:11px;color:var(--mu)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:.75em;font-weight:700;color:var(--mu);border-radius:10px;position:relative}
+.nav button[aria-selected=true]{color:var(--ac)}
+.bg{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;padding:0 5px;border-radius:99px;background:var(--ac);color:var(--ai);font-size:11px;line-height:18px}
+@media(min-width:800px){.nav{position:static;border:0;background:none;padding:10px 0 0;gap:4px}.nav button{flex:none;display:flex;gap:7px;padding:8px 14px;font-size:.95em}.nav button[aria-selected=true]{background:var(--ac);color:var(--ai)}.bg{position:static;margin-left:2px}.nav button[aria-selected=true] .bg{background:rgba(255,255,255,.25);color:inherit}.app{padding-bottom:40px}}
+.hello h1{margin:18px 0 2px;font-size:1.7em;letter-spacing:-.02em}.hello p{margin:0;color:var(--mu)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none;align-items:center}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:5px 13px;white-space:nowrap;font-weight:500;font-size:.92em}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tool{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:7px 12px;font-weight:500;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:inherit;font-size:.92em}
+.btn:hover{background:var(--so)}.btn.pri{background:var(--ac);color:var(--ai);border-color:var(--ac);font-weight:700}.btn.on{background:var(--so);color:var(--ac);border-color:var(--ac)}.btn.dg{color:var(--wn)}
+.posts{display:grid;gap:var(--g);margin-top:14px}
+.posts.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);overflow:hidden;display:grid;cursor:pointer}
+.card:hover{border-color:var(--ac)}
+.card.read h3,.card.read p{opacity:.6}.card.read h3{font-weight:500}
+.th{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--so)}
+.cb{padding:14px 16px;display:grid;gap:6px;align-content:start}
+.cm{display:flex;gap:8px;align-items:center;font-size:.85em;color:var(--mu);flex-wrap:wrap}
+.sd{width:9px;height:9px;border-radius:50%}.ago{margin-left:auto}
+.pill{background:var(--so);color:var(--ac);border-radius:99px;padding:1px 9px;font-weight:700;font-size:.9em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+h3{font:600 1.18em/1.3 var(--serif);margin:0}
+.card p{font:400 .98em/1.55 var(--serif);color:var(--mu);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf{display:flex;gap:6px;align-items:center;font-size:.82em;color:var(--mu);margin-top:4px}.cf span{margin-right:auto}
+.cf .ib{width:34px;height:34px;border:0;background:none}
+.posts.list .card{grid-template-columns:1fr}
+@media(min-width:680px){.posts.list .card:not(.noimg){grid-template-columns:260px 1fr}.posts.list .th{height:100%;aspect-ratio:auto;min-height:170px}}
+.empty{text-align:center;padding:50px 16px;color:var(--mu)}.empty h2{color:var(--ink);margin:0 0 6px;font-size:1.2em}.empty .btn{margin-top:12px}
+.sec{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px;display:grid;gap:14px}
+.sec h2{margin:0;font-size:1.05em}.fl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.fl>div:first-child{min-width:0}.fl small{display:block;color:var(--mu)}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;padding:6px 12px}.seg button[aria-pressed=true]{background:var(--ac);color:var(--ai);font-weight:700}
+.sw{display:flex;gap:8px}.sw button{width:30px;height:30px;border-radius:50%;border:3px solid var(--sf);box-shadow:0 0 0 1px var(--ln)}.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.av{width:64px;height:64px;border-radius:20px;background:var(--so);display:grid;place-items:center;font-size:32px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.stats div{background:var(--so);border-radius:12px;padding:10px 12px}.stats b{display:block;font-size:1.5em;color:var(--ac)}.stats span{font-size:.85em;color:var(--mu)}
+.emo{display:flex;gap:6px;flex-wrap:wrap}.emo button{width:38px;height:38px;border-radius:11px;border:1px solid var(--ln);background:var(--sf);font-size:19px}.emo button[aria-pressed=true]{border-color:var(--ac);background:var(--so)}
+input.f,select.f{height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);padding:0 12px;width:100%}
+.src{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-top:10px}
+.src .m{flex:1 1 160px;min-width:0}.src small{display:block}.src b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src small{color:var(--mu)}.er{color:var(--wn)}
+.lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+dialog{border:0;border-radius:20px;padding:0;background:var(--sf);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(8,12,24,.55)}
+#dlg{width:min(480px,calc(100% - 24px))}
+form.mo{padding:22px;display:grid;gap:12px}form.mo h2{margin:0}label{display:grid;gap:5px;font-weight:700;font-size:.92em}label small{font-weight:400;color:var(--mu)}
+#rd{width:min(760px,100%);max-height:100%;height:100%;margin:0 auto;border-radius:0}
+@media(min-width:800px){#rd{height:calc(100% - 32px);border-radius:20px}}
+.rh{position:sticky;top:0;display:flex;gap:8px;padding:10px 14px;background:var(--sf);border-bottom:1px solid var(--ln);z-index:2;align-items:center}.rh .btn{margin-left:auto}
+.ra{padding:18px 22px 60px}.ra h1{font:600 1.7em/1.25 var(--serif);margin:8px 0}.ra .cm{margin-bottom:14px}
+.ra img.hero{width:100%;border-radius:14px;margin:6px 0 16px}
+.bd{font:400 1.08em/1.75 var(--serif);max-width:68ch}.bd img{max-width:100%;height:auto;border-radius:10px}.bd a{color:var(--ac)}.bd blockquote{margin:1em 0;padding-left:1em;border-left:3px solid var(--ac);color:var(--mu)}
+.sk{height:120px;border-radius:16px;background:linear-gradient(90deg,var(--so),var(--sf),var(--so));background-size:200% 100%;animation:sh 1.3s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%}#toast.show{opacity:1;transform:translateX(-50%)}
+.note{font-size:.9em;color:var(--mu)}
+.vf{height:calc(100dvh - 200px);min-height:360px;overflow-y:auto;scroll-snap-type:y mandatory;margin-top:12px}.vi{scroll-snap-align:start;height:100%;background:#000;color:#fff;border-radius:16px;display:grid;grid-template-rows:1fr auto;overflow:hidden;margin-bottom:10px}.vi video,.vi iframe{width:100%;height:100%;min-height:0;border:0;background:#000}.vc{padding:12px 14px;display:grid;gap:6px}.vc h3{font:700 1em/1.3 var(--sans);color:#fff}.vc small{opacity:.75}.vc .btn{background:#ffffff22;color:#fff;border-color:#ffffff33}.fp{display:grid;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-top:10px}.cmt{display:grid;gap:10px;margin-top:28px;border-top:1px solid var(--ln);padding-top:18px}.cmt h2{margin:0;font-size:1.1em}.ci{background:var(--so);border-radius:12px;padding:10px 12px}.ci small{color:var(--mu)}.ra iframe,.ra video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin:6px 0 16px}
+.clk{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--mu);font-size:.88em;align-items:center}.clk b{color:var(--ink)}.th.mv{aspect-ratio:16/9;background:#000}.mv iframe,.mv video{width:100%;height:100%;border:0;display:block;background:#000}#gr{max-height:260px;overflow:auto}.fd{display:block;position:relative}.fd>summary{list-style:none;cursor:pointer;display:grid;gap:2px;padding-right:24px}.fd>summary::-webkit-details-marker{display:none}.fd>summary::after{content:'›';position:absolute;right:4px;top:4px;font-size:1.5em;transform:rotate(90deg);transition:.2s}.fd[open]>summary::after{transform:rotate(-90deg)}.fd>summary small{color:var(--mu)}.fb{display:grid;gap:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="row"><div class="logo"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="currentColor"/><path d="M12 55h20l10-28 16 48 10-20h20" fill="none" stroke="var(--ai)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulso</div>
+ <button class="ib" id="rf" title="Atualizar (R)" aria-label="Atualizar"></button><button class="ib" id="th" title="Tema" aria-label="Mudar tema"></button></div>
+ <div class="clk" id="clk"></div><div class="sr" id="srw"><span id="si"></span><input id="q" type="search" placeholder="Pesquisar notícias (tecla /)" aria-label="Pesquisar"></div>
+ <nav class="nav" id="nav"></nav>
+</header>
+<main id="main" aria-live="polite"></main>
+</div>
+<dialog id="rd"><div class="rh"><button class="ib" id="rc" aria-label="Fechar"></button><span id="rhs" class="note"></span><a class="btn pri" id="ro" target="_blank" rel="noopener">Abrir original</a></div><div class="ra" id="ra"></div></dialog>
+<dialog id="dlg"><form class="mo" id="fm" method="dialog"><h2>Adicionar fonte</h2><div><label>Procurar uma fonte no Google<div class="row"><input class="f" id="gs" placeholder="Ex.: notícias de desporto" autocomplete="off"><button type="button" class="btn" id="gb">Procurar</button></div></label><div id="gr"></div></div>
+ <label>Endereço do site ou do feed<input class="f" id="fu" required placeholder="evidencias.co.mz" autocomplete="off"><small>Site, feed RSS, canal do YouTube, conta no X (@nome) ou página do Facebook.</small></label>
+ <label>Nome a mostrar <small>(opcional)</small><input class="f" id="fn" placeholder="Ex.: Jornal Evidências"></label>
+ <div class="note" id="fs"></div>
+ <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="fx">Cancelar</button><button class="btn pri" id="fb">Verificar e adicionar</button></div></form></dialog>
+<div id="toast" role="status"></div><input type="file" id="file" accept="application/json" hidden>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const IC={home:'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',rss:'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20h.01',bm:'M6 3h12v18l-6-4-6 4z',user:'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',ref:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',srch:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4-4',x:'M6 6l12 12M18 6L6 18',share:'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6',moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z',vid:'M7 4l13 8-13 8z',cog:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',chat:'M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const K='pulso.v2',CK='pulso.cache';
+let S={init:0,sources:[],read:{},saved:{},prof:{name:'',emoji:'📰'},set:{theme:'auto',hue:222,fs:16,lay:'list',den:'cozy',img:1,rd:1,auto:2}};
+try{const j=JSON.parse(localStorage.getItem(K)||'{}');S={...S,...j,prof:{...S.prof,...j.prof},set:{...S.set,...j.set}}}catch(e){}
+if(!S.init){S.init=1;S.sources=[{id:'s1',name:'Evidências',origin:'https://evidencias.co.mz',on:1}]}
+const persist=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}push()};
+let posts=[],view='home',sf='',cat='',unread=false,loading=false,errs={},cnt={},lim=30,stamp=0,per='all',df='',dt='',sort='new',onlyVid=false,fo=false,user=null,fb=null,db=null,wx=null,sc,scT=0;
+try{const c=JSON.parse(localStorage.getItem(CK)||'{}');posts=c.posts||[];stamp=c.t||0}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 50% 40%)`};
+const src=id=>S.sources.find(s=>s.id===id),getP=id=>posts.find(p=>p.id===id)||S.saved[id];
+const txt=h=>{const d=new DOMParser().parseFromString(h||'','text/html');return(d.body.textContent||'').replace(/\s+/g,' ').trim()};
+const hash=u=>'p'+[...u].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)}
+function ago(d){const s=(Date.now()-d)/1000;if(s<60)return 'agora mesmo';if(s<3600)return `há ${Math.floor(s/60)} min`;if(s<86400)return `há ${Math.floor(s/3600)} h`;if(s<604800)return `há ${Math.floor(s/86400)} d`;return new Date(d).toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'})}
+const MOK=/^(https?:)?\/\/([\w-]+\.)*(youtube\.com|youtube-nocookie\.com|vimeo\.com|facebook\.com)\//i;
+function vid(h){if(!h)return'';const d=new DOMParser().parseFromString(h,'text/html'),v=d.querySelector('video[src],video source[src]');if(v)return v.getAttribute('src');for(const f of d.querySelectorAll('iframe')){const u=f.getAttribute('src')||f.getAttribute('data-src')||f.getAttribute('data-lazy-src')||'',x=u.startsWith('//')?'https:'+u:u;if(MOK.test(x))return x}return''}
+function clean(h){const d=new DOMParser().parseFromString(h||'','text/html');d.querySelectorAll('script,style,form,noscript,object,embed,ins,button,input').forEach(e=>e.remove());d.body.querySelectorAll('iframe').forEach(e=>{const u=e.getAttribute('src')||e.getAttribute('data-src')||e.getAttribute('data-lazy-src')||'',x=u.startsWith('//')?'https:'+u:u;if(MOK.test(x))e.setAttribute('src',x);else e.remove()});
+ d.body.querySelectorAll('*').forEach(e=>{[...e.attributes].forEach(a=>{if(!['href','src','alt','poster'].includes(a.name))e.removeAttribute(a.name)});if(e.tagName==='A'){e.target='_blank';e.rel='noopener'}if(e.tagName==='IMG'){e.loading='lazy';e.referrerPolicy='no-referrer'}if(e.tagName==='VIDEO'){e.controls=true;e.setAttribute('playsinline','');e.preload='metadata'}if(e.tagName==='IFRAME'){e.setAttribute('allowfullscreen','');e.loading='lazy';e.setAttribute('allow','fullscreen; picture-in-picture')}});return d.body.innerHTML}
+function norm(o,sid){const c=o.content||'',words=txt(c||o.excerpt).split(' ').length;return{id:hash(o.link),src:sid,title:txt(o.title),excerpt:txt(o.excerpt).slice(0,260),content:c,link:o.link,date:o.date,img:o.img||'',cats:(o.cats||[]).filter(Boolean),by:o.by||'',rt:Math.max(1,Math.round(words/200)),vid:vid(c)}}
+async function fetchSrc(s){
+ if(s.type!=='rss'){try{const r=await fetch(s.origin+'/wp-json/wp/v2/posts?_embed=1&per_page=20&_fields=date_gmt,link,title,excerpt,content,_links,_embedded');if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j))throw 0;s.type='wp';
+  return j.map(x=>{const m=x._embedded&&x._embedded['wp:featuredmedia']&&x._embedded['wp:featuredmedia'][0],z=m&&m.media_details&&m.media_details.sizes;
+   return norm({title:x.title.rendered,excerpt:x.excerpt.rendered,content:x.content.rendered,link:x.link,date:new Date(x.date_gmt+'Z').getTime(),img:(z&&z.medium_large&&z.medium_large.source_url)||(m&&m.source_url),cats:((x._embedded&&x._embedded['wp:term']&&x._embedded['wp:term'][0])||[]).map(t=>t.name),by:x._embedded&&x._embedded.author&&x._embedded.author[0]&&x._embedded.author[0].name},s.id)})}catch(e){if(s.type==='wp')throw new Error('Site indisponível')}}
+ const f=s.rss||s.origin+'/feed',r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f)),j=await r.json();
+ if(j.status!=='ok')throw new Error('Não foi possível ler este feed');s.type='rss';s.rss=f;
+ return j.items.map(i=>norm({title:i.title,excerpt:i.description,content:i.content,link:i.link,date:new Date((i.pubDate||'').replace(' ','T')+'Z').getTime()||Date.now(),img:i.thumbnail||(i.enclosure&&i.enclosure.link)||((/<img[^>]+src=["']([^"']+)/i.exec(i.content||i.description||''))||[])[1],cats:i.categories,by:i.author},s.id))}
+async function load(manual){
+ if(loading)return;const on=S.sources.filter(s=>s.on);if(!on.length){posts=[];render();return}
+ loading=true;errs={};$('#rf').classList.add('spin');if(!posts.length)render();
+ const res=await Promise.all(on.map(async s=>{try{const l=await fetchSrc(s);cnt[s.id]=l.length;return l}catch(e){errs[s.id]=/fetch|network|load failed/i.test(e.message||'')?'Sem acesso ao site a partir deste ambiente. Teste no GitHub Pages, ou o site bloqueia leitura externa.':(e.message||'Erro de ligação');return[]}}));
+ const fresh=res.flat(),had=new Set(posts.map(p=>p.id)),nw=fresh.filter(p=>!had.has(p.id)).length,ids=new Set(fresh.map(p=>p.id)),keep=posts.filter(p=>!ids.has(p.id)&&!errs[p.src]&&src(p.src)&&src(p.src).on);
+ if(fresh.length||!Object.keys(errs).length)posts=[...fresh,...keep].sort((a,b)=>b.date-a.date);
+ stamp=Date.now();loading=false;$('#rf').classList.remove('spin');persist();
+ try{localStorage.setItem(CK,JSON.stringify({t:stamp,posts:posts.slice(0,80).map(p=>({...p,content:''}))}))}catch(e){}
+ const n=Object.keys(errs).length;if((['home','saved','videos'].includes(view)&&(nw||manual||n||!had.size))||(view==='set'&&(manual||n)))render();if(n)toast(`${n} fonte(s) com erro. Veja em Definições.`);else if(nw&&had.size)toast(nw===1?'1 nova notícia':`${nw} novas notícias`);else if(manual)toast('Feed atualizado');
+}
+function applyPrefs(){const r=document.documentElement,t=S.set.theme,d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+ r.dataset.t=d?'dark':'light';r.dataset.d=S.set.den;r.style.setProperty('--h',S.set.hue);r.style.setProperty('--fs',S.set.fs+'px');
+ $('#th').innerHTML=ic('moon',18);$('#rc').innerHTML=ic('x',18);$('#si').innerHTML=ic('srch',18);$('#rf').innerHTML=ic('ref',18);$('#rf').classList.toggle('spin',loading)}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyPrefs);
+function card(p){const s=src(p.src),r=S.read[p.id],im=S.set.img&&p.img;
+ return `<article class="card ${r?'read':''} ${im||p.vid?'':'noimg'}" data-id="${p.id}" tabindex="0">${p.vid?`<div class="th mv">${mediaEl(p.vid)}</div>`:im?`<img class="th" loading="lazy" referrerpolicy="no-referrer" src="${esc(p.img)}" alt="" onerror="this.remove()">`:''}<div class="cb"><div class="cm"><span class="sd" style="background:${col(s?s.name:'?')}"></span>${esc(s?s.name:'')}${p.cats[0]?`<span class="pill">${esc(p.cats[0])}</span>`:''}${p.vid?'<span class="pill">▶ Vídeo</span>':''}<span class="ago">${ago(p.date)}</span>${r?'':'<i class="dot" title="Por ler"></i>'}</div><h3>${esc(p.title)}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:''}<div class="cf"><span>${p.rt} min de leitura</span><button class="ib ${S.saved[p.id]?'on':''}" data-a="save" aria-label="Guardar">${ic('bm',17)}</button><button class="ib" data-a="share" aria-label="Partilhar">${ic('share',17)}</button></div></div></article>`}
+const emp=(t,d,b)=>`<div class="empty"><h2>${t}</h2><p>${d}</p>${b||''}</div>`;
+const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(S.set[k])===String(v)}">${l}</button>`).join('')}</div>`;
+const tog=k=>seg(k,[[1,'Sim'],[0,'Não']]);
+const pool=()=>posts.filter(p=>src(p.src)&&src(p.src).on);
+const PER=[['all','Qualquer data'],['1','Hoje'],['7','7 dias'],['30','30 dias'],['c','Escolher datas']];
+const fa=()=>per!=='all'||sort!=='new'||onlyVid;
+function fpanel(){return `<div class="fp"><div class="chips" style="padding:0">${PER.map(([v,l])=>`<button class="chip" data-per="${v}" aria-pressed="${per===v}">${l}</button>`).join('')}</div>${per==='c'?`<div class="row"><input class="f" type="date" id="df" value="${df}" aria-label="De"><input class="f" type="date" id="dt" value="${dt}" aria-label="Até"></div>`:''}<div class="fl"><div>Ordenar</div><div class="seg"><button data-sort="new" aria-pressed="${sort==='new'}">Mais recentes</button><button data-sort="old" aria-pressed="${sort==='old'}">Mais antigas</button></div></div><div class="fl"><div>Só com vídeo</div><div class="seg"><button data-ov="1" aria-pressed="${onlyVid}">Sim</button><button data-ov="0" aria-pressed="${!onlyVid}">Não</button></div></div></div>`}
+function vis(list){const q=$('#q').value.trim().toLowerCase(),t=Date.now(),a=per==='1'?new Date().setHours(0,0,0,0):per==='7'?t-6048e5:per==='30'?t-2592e6:per==='c'&&df?new Date(df+'T00:00:00').getTime():0,z=per==='c'&&dt?new Date(dt+'T23:59:59').getTime():Infinity;const r=list.filter(p=>(!sf||p.src===sf)&&(!cat||p.cats.includes(cat))&&(!unread||!S.read[p.id])&&(!onlyVid||p.vid)&&p.date>=a&&p.date<=z&&(!q||`${p.title} ${p.excerpt} ${p.cats.join(' ')}`.toLowerCase().includes(q)));return sort==='old'?r.sort((x,y)=>x.date-y.date):r.sort((x,y)=>y.date-x.date)}
+function render(){
+ applyPrefs();const un=pool().filter(p=>!S.read[p.id]).length,sv=Object.keys(S.saved).length;
+ $('#nav').innerHTML=[['home','home','Início',un],['saved','bm','Guardados',sv],['set','cog','Definições',0],['me','user','Perfil',0]].map(([v,i,l,n])=>`<button data-v="${v}" aria-selected="${v===view}">${ic(i,20)}${l}${n?`<span class="bg">${n>99?'99+':n}</span>`:''}</button>`).join('');
+ $('#srw').style.display=['home','saved','videos'].includes(view)?'':'none';
+ const m=$('#main');({home,saved,me,set:settings})[view](m);
+}
+function home(m){
+ const h=new Date().getHours(),g=h<12?'Bom dia':h<19?'Boa tarde':'Boa noite',all=pool(),un=all.filter(p=>!S.read[p.id]).length;
+ const cs={};all.filter(p=>!sf||p.src===sf).forEach(p=>p.cats.forEach(c=>cs[c]=(cs[c]||0)+1));const tc=Object.entries(cs).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+ let h2=`<div class="hello"><h1>${g}${S.prof.name?', '+esc(S.prof.name):''}</h1><p>${un} por ler · ${S.sources.filter(s=>s.on).length} fontes${stamp?' · atualizado '+ago(stamp):''}</p></div>`;
+ if(!S.sources.some(s=>s.on))return m.innerHTML=h2+emp('Sem fontes ativas','Adicione um site de notícias para começar a acompanhar tudo num só lugar.','<button class="btn pri" data-go="set">Adicionar fonte</button>');
+ h2+=`<div class="chips"><button class="chip" data-sf="" aria-pressed="${!sf}">Todas</button>${S.sources.filter(s=>s.on).map(s=>`<button class="chip" data-sf="${s.id}" aria-pressed="${sf===s.id}">${esc(s.name)}</button>`).join('')}</div>`;
+ if(tc.length)h2+=`<div class="chips" style="padding-top:2px"><button class="chip" data-c="" aria-pressed="${!cat}">Tudo</button>${tc.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${cat===c}">${esc(c)}</button>`).join('')}</div>`;
+ if(isDesp()){if(Date.now()-scT>3e4)loadSc();h2+=scHTML()}h2+=`<div class="tool"><button class="btn ${unread?'on':''}" data-t="unread">Só por ler</button><button class="btn" data-t="all">Marcar tudo como lido</button><button class="btn ${fo||fa()?'on':''}" data-t="fil">Filtros</button></div>${fo?fpanel():''}`;
+ if(loading&&!posts.length)return m.innerHTML=h2+'<div class="posts"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
+ if(!all.length&&Object.keys(errs).length)return m.innerHTML=h2+emp('Não foi possível carregar o feed','Este ambiente não consegue aceder ao site. Publicado no GitHub Pages, o app lê o site diretamente.','<button class="btn pri" data-t="demo">Ver exemplo do feed</button>');
+ const l=vis(all);const qv=$('#q').value.trim();if(qv)h2+=`<div class="fp"><div class="fl"><b>Pesquisar na web</b><button class="btn pri" data-g="1">Procurar “${esc(qv)}” no Google</button></div><div id="gm">${gq===qv?ghtml():''}</div></div>`;
+ m.innerHTML=h2+(l.length?`<div class="posts ${S.set.lay}">${l.slice(0,lim).map(card).join('')}</div>${l.length>lim?'<div style="text-align:center;margin-top:16px"><button class="btn" data-t="more">Mostrar mais</button></div>':''}`:emp('Nada por aqui','Ajuste a pesquisa ou os filtros, ou atualize o feed.'));
+}
+function saved(m){const l=vis(Object.values(S.saved).sort((a,b)=>(b.at||0)-(a.at||0)));
+ m.innerHTML=`<div class="hello"><h1>Guardados</h1><p>${Object.keys(S.saved).length} notícias para ler com calma</p></div>`+(l.length?`<div class="posts ${S.set.lay}">${l.map(card).join('')}</div>`:emp('Nada guardado','Toque no marcador de uma notícia para a encontrar aqui.'));}
+function sources(m){
+ m.innerHTML=`<div class="tool" style="margin:0"><button class="btn pri" data-t="add">Adicionar fonte</button></div>`+(S.sources.map(s=>`<div class="src"><div class="lg" style="background:${col(s.name)}">${esc(s.name[0].toUpperCase())}</div><div class="m"><b>${esc(s.name)}</b><small>${esc(s.origin.replace(/^https?:\/\//,''))} · ${s.type==='rss'?'RSS':s.type==='wp'?'WordPress':'a detetar'}${cnt[s.id]?` · ${cnt[s.id]} artigos`:''}</small>${errs[s.id]?`<div class="er small">${esc(errs[s.id])}</div>`:''}</div><button class="btn ${s.on?'on':''}" data-tg="${s.id}">${s.on?'Ativa':'Pausada'}</button><button class="btn dg" data-rm="${s.id}">Remover</button></div>`).join('')||emp('Nenhuma fonte','Adicione o endereço de um site de notícias.'))+`<div><p class="note" style="margin:10px 0 0"><b>Como funciona:</b> O Pulso lê diretamente os sites de notícias, sem passar pelo Facebook. Sites WordPress (como o Evidências) trazem texto completo e imagens. Para outros sites, indique o endereço do feed RSS. Alguns sites bloqueiam leitura externa; se aparecer erro, a fonte não permite acesso. Contas do X e páginas do Facebook só funcionam através de um servidor RSSHub próprio, porque os servidores públicos costumam estar bloqueados.</p></div>`;}
+function meAll(m){const un=Object.values(S.read),td=un.filter(t=>t>new Date().setHours(0,0,0,0)).length;
+ m.innerHTML=`<div class="sec"><div class="row"><div class="av">${S.prof.emoji}</div><div style="flex:1"><label>O seu nome<input class="f" id="pn" value="${esc(S.prof.name)}" placeholder="Como quer ser tratado?" maxlength="30"></label></div></div>
+ <div class="emo">${['📰','🦁','🌍','🔥','☕','🌅','🦅','📚'].map(e=>`<button data-e="${e}" aria-pressed="${S.prof.emoji===e}" aria-label="Avatar ${e}">${e}</button>`).join('')}</div>
+ <div class="stats"><div><b>${un.length}</b><span>notícias lidas</span></div><div><b>${td}</b><span>lidas hoje</span></div><div><b>${Object.keys(S.saved).length}</b><span>guardadas</span></div><div><b>${S.sources.length}</b><span>fontes</span></div></div></div>
+ <div class="sec"><h2>Aparência</h2>
+ <div class="fl"><div>Tema</div>${seg('theme',[['auto','Auto'],['light','Claro'],['dark','Escuro']])}</div>
+ <div class="fl"><div>Cor de destaque</div><div class="sw">${[222,262,330,12,150,190].map(h=>`<button data-hue="${h}" aria-pressed="${S.set.hue===h}" style="background:hsl(${h} 62% 40%)" aria-label="Cor ${h}"></button>`).join('')}</div></div>
+ <div class="fl"><div>Tamanho do texto</div>${seg('fs',[[14,'A-'],[16,'A'],[18,'A+']])}</div>
+ <div class="fl"><div>Disposição</div>${seg('lay',[['list','Lista'],['grid','Grelha']])}</div>
+ <div class="fl"><div>Espaçamento</div>${seg('den',[['cozy','Confortável'],['compact','Compacto']])}</div>
+ <div class="fl"><div>Mostrar imagens</div>${tog('img')}</div></div>
+ <div class="sec"><h2>Leitura e atualização</h2>
+ <div class="fl"><div>Ler dentro do Pulso<small>Desligado abre o site original</small></div>${tog('rd')}</div>
+ <div class="fl"><div>Atualizar automaticamente</div>${seg('auto',[[1,'1 min'],[2,'2 min'],[5,'5 min'],[10,'10 min'],[0,'Nunca']])}</div></div>
+ <div class="sec"><h2>Os seus dados</h2><p class="note" style="margin:0">Tudo fica guardado só neste navegador.</p>
+ <div class="tool" style="margin:0"><button class="btn" id="ex">Exportar cópia</button><button class="btn" id="im">Importar cópia</button><button class="btn dg" id="cl">Apagar leituras e guardados</button></div></div>
+ <div class="sec"><h2>Atalhos</h2><p class="note" style="margin:0"><b>/</b> pesquisar · <b>R</b> atualizar · <b>Esc</b> fechar leitor</p></div>`;
+ $('#pn').oninput=e=>{S.prof.name=e.target.value;persist()};
+ $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='pulso-copia.json';a.click()};
+ $('#im').onclick=()=>$('#file').click();
+ $('#cl').onclick=()=>{if(confirm('Apagar todas as leituras e notícias guardadas?')){S.read={};S.saved={};persist();render();toast('Dados apagados')}};}
+const mediaEl=u=>/\.(mp4|webm|ogg)(\?|$)/i.test(u)?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<iframe loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture" src="${esc(u)}"></iframe>`;
+function me(m){const un=Object.values(S.read),td=un.filter(t=>t>new Date().setHours(0,0,0,0)).length;m.innerHTML=`<div class="hello"><h1>Perfil</h1></div><div class="sec"><h2>Identidade</h2><div class="row"><div class="av">${S.prof.emoji}</div><div style="flex:1;display:grid;gap:10px"><label>Nome<input class="f" id="pn" value="${esc(S.prof.name)}" placeholder="Como quer ser tratado?" maxlength="30"></label><label>Sobre si<input class="f" id="pbio" value="${esc(S.prof.bio||'')}" maxlength="120" placeholder="Uma frase sobre si"></label></div></div><label>Avatar</label><div class="emo">${['📰','🦁','🌍','🔥','☕','🌅','🦅','📚'].map(e=>`<button data-e="${e}" aria-pressed="${S.prof.emoji===e}" aria-label="Avatar ${e}">${e}</button>`).join('')}</div></div><div class="sec"><h2>A sua atividade</h2><div class="stats"><div><b>${un.length}</b><span>notícias lidas</span></div><div><b>${td}</b><span>lidas hoje</span></div><div><b>${Object.keys(S.saved).length}</b><span>guardadas</span></div><div><b>${S.sources.length}</b><span>fontes</span></div></div></div>`+authHTML();$('#pn').oninput=e=>{S.prof.name=e.target.value;persist()};$('#pbio').oninput=e=>{S.prof.bio=e.target.value;persist()};wireAuth()}
+function settings(m){meAll(m);m.querySelector('.sec').remove();const t=document.createElement('div');sources(t);m.prepend(fold(t,'Fontes','Sites de notícias que acompanha',1));m.insertAdjacentHTML('afterbegin','<div class="hello"><h1>Definições</h1></div>');m.insertAdjacentHTML('beforeend',`<div class="sec"><h2>Pesquisa e redes sociais</h2><p class="note" style="margin:0">Para pesquisar fontes no Google dentro do app, crie uma conta em serper.dev (tem créditos gratuitos) e cole aqui a chave API. Contas do X e páginas do Facebook precisam de um servidor RSSHub.</p><label>Chave API do Serper<input class="f" id="gk" value="${esc(S.gk)}" autocomplete="off" placeholder="Cole a chave"></label><label>Servidor RSSHub<input class="f" id="hub" value="${esc(S.hub||'https://rsshub.app')}" placeholder="https://rsshub.app"></label></div>`);m.insertAdjacentHTML('beforeend',`<div class="sec"><h2>Conta</h2><p class="note" style="margin:0">Para entrar com Google ou email e sincronizar as suas fontes entre dispositivos, crie um projeto gratuito no Firebase e cole aqui a configuração (firebaseConfig).</p><textarea class="f" id="fbc" rows="6" style="height:auto;padding:10px" placeholder="{ apiKey: '…', authDomain: '…', projectId: '…', appId: '…' }">${S.fb?esc(JSON.stringify(S.fb)):''}</textarea><div class="tool" style="margin:0"><button class="btn pri" id="fbs">Guardar e ligar</button>${S.fb?'<button class="btn dg" id="fbr">Desligar</button>':''}</div></div>`);$('#fbs').onclick=()=>{try{const x=/\{[\s\S]*\}/.exec($('#fbc').value)[0],c=new Function('return '+x)();if(!c.apiKey||!c.projectId)throw 0;S.fb=c;persist();location.reload()}catch(e){toast('Configuração inválida. Cole o bloco firebaseConfig completo.')}};const r=$('#fbr');if(r)r.onclick=()=>{delete S.fb;persist();location.reload()};[['gk','gk'],['hub','hub']].forEach(([i,k])=>{$('#'+i).onchange=e=>{S[k]=e.target.value.trim();persist();toast('Guardado')}});[['Aparência','Tema, cores, texto e disposição'],['Leitura e atualização','Como ler e quando atualizar'],['Pesquisa e redes sociais','Google, X e Facebook'],['Conta','Sincronização entre dispositivos'],['Os seus dados','Cópia de segurança e limpeza'],['Atalhos','Teclado']].forEach(([n,d])=>{const e=[...m.querySelectorAll(':scope>.sec')].find(x=>x.querySelector('h2')&&x.querySelector('h2').textContent===n);if(e)m.append(fold(e,n==='Conta'?'Conta e sincronização':n,d))})}
+function fold(el,t,d,open){const x=document.createElement('details');x.className='sec fd';if(open)x.open=true;const h=el.querySelector('h2');if(h)h.remove();x.innerHTML=`<summary><b>${t}</b><small>${d}</small></summary><div class="fb"></div>`;x.querySelector('.fb').append(...el.childNodes);el.replaceWith(x);return x}
+const isDesp=()=>/desport|sport/i.test(cat);
+async function loadSc(){scT=Date.now();try{const j=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard')).json(),R={in:0,pre:1,post:2};sc=(j.events||[]).map(e=>{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away'),s=e.status;return{h:h.team.shortDisplayName||h.team.displayName,a:a.team.shortDisplayName||a.team.displayName,hs:h.score,as:a.score,st:s.type.state,txt:s.type.state==='in'?(s.displayClock||s.type.shortDetail):s.type.shortDetail,t:e.date}}).sort((x,y)=>R[x.st]-R[y.st]||new Date(x.t)-new Date(y.t))}catch(e){sc=null}if(isDesp()&&view==='home')render()}
+const hm=t=>new Date(t).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+function scHTML(){const lv=(sc||[]).filter(g=>g.st==='in').length;return `<div class="fp"><div class="fl"><b>Resultados de futebol</b><small>${lv?`<span class="er">● ${lv} ao vivo</span>`:'Hoje'}</small></div>${sc===undefined?'<p class="note" style="margin:0">A carregar…</p>':sc===null?'<p class="note" style="margin:0">Resultados indisponíveis neste momento.</p>':!sc.length?'<p class="note" style="margin:0">Sem jogos hoje.</p>':sc.slice(0,14).map(g=>`<div class="fl" style="gap:8px"><span style="flex:1;min-width:0">${esc(g.h)}${g.st==='pre'?' vs ':` <b>${g.hs} – ${g.as}</b> `}${esc(g.a)}</span><small style="margin:0">${g.st==='in'?`<span class="er">● ${esc(g.txt)}</span>`:g.st==='pre'?hm(g.t):'Fim'}</small></div>`).join('')}</div>`}
+const WC=c=>c===0?'☀️':c<3?'🌤️':c===3?'☁️':c<50?'🌫️':c<70?'🌧️':c<80?'🌨️':c<90?'🌦️':'⛈️';
+function tick(){const d=new Date(),e=$('#clk');if(!e)return;e.innerHTML=`<b>${d.toLocaleDateString('pt-PT',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())}</b><span>${d.toLocaleDateString('pt-PT',{day:'numeric',month:'long'})}</span><b>${hm(d)}</b>${wx?`<span>${WC(wx.c)} ${Math.round(wx.t)}°C${wx.n?' · '+esc(wx.n):''}</span>`:''}`}
+async function loadWx(){let la=-25.966,lo=32.573,n='Maputo';try{const p=await new Promise((r,j)=>navigator.geolocation.getCurrentPosition(r,j,{timeout:6000,maximumAge:18e5}));la=p.coords.latitude;lo=p.coords.longitude;n='';try{const g=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=pt`)).json();n=g.city||g.locality||''}catch(e){}}catch(e){}try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code`)).json();wx={t:j.current.temperature_2m,c:j.current.weather_code,n};tick()}catch(e){}}
+let gq='',gres=null,gbusy=false;
+const HUB=()=>(S.hub||'https://rsshub.app').replace(/\/$/,'');
+function resolve(u,x){const h=x.hostname.replace(/^www\./,''),p=x.pathname.split('/').filter(Boolean);if(/^(x|twitter)\.com$/.test(h)&&p[0])return{rss:`${HUB()}/twitter/user/${p[0]}`,name:'@'+p[0]};if(/(^|\.)facebook\.com$/.test(h)&&p[0]){const id=x.searchParams.get('id')||(p[0]==='pages'?p[p.length-1]:p[0]);return{rss:`${HUB()}/facebook/page/${id}`,name:id}}if(/youtube\.com$/.test(h)&&p[0]==='channel'&&p[1])return{rss:'https://www.youtube.com/feeds/videos.xml?channel_id='+p[1],name:'YouTube'};if(/reddit\.com$/.test(h)&&p[0]==='r'&&p[1])return{rss:`https://www.reddit.com/r/${p[1]}/.rss`,name:'r/'+p[1]};if(h==='bsky.app'&&p[0]==='profile'&&p[1])return{rss:`https://bsky.app/profile/${p[1]}/rss`,name:p[1]};if(h==='medium.com'&&p[0]&&p[0][0]==='@')return{rss:`https://medium.com/feed/${p[0]}`,name:p[0]};return{}}
+async function gsearch(q){q=q.trim();if(!q)return;gq=q;if(!S.gk){gres={err:'cfg'};return gRender()}gbusy=true;gres=null;gRender();try{const r=await fetch('https://google.serper.dev/search',{method:'POST',headers:{'X-API-KEY':S.gk,'Content-Type':'application/json'},body:JSON.stringify({q,hl:'pt',num:10})}),j=await r.json();if(!r.ok)throw new Error(j.message||'Chave inválida ou sem créditos');gres={items:(j.organic||[]).map(i=>({t:i.title,u:i.link,s:i.snippet||'',d:(()=>{try{return new URL(i.link).hostname.replace(/^www\./,'')}catch(e){return''}})()}))}}catch(e){gres={err:/fetch/i.test(e.message)?'Não foi possível contactar o serviço de pesquisa (o navegador pode estar a bloqueá-lo).':e.message}}gbusy=false;gRender()}
+function ghtml(){if(gbusy)return'<p class="note">A pesquisar no Google…</p>';if(!gres)return'';if(gres.err==='cfg')return'<p class="note">Para pesquisar no Google, junte a chave API do Serper em Definições → Pesquisa e redes sociais.</p>';if(gres.err)return`<p class="note er">Erro na pesquisa: ${esc(gres.err)}</p>`;return gres.items.length?gres.items.map((i,n)=>`<div class="src"><div class="m"><b>${esc(i.t)}</b><small>${esc(i.d)}</small><small>${esc(i.s.slice(0,110))}</small></div><button class="btn" data-gu="${n}">Abrir</button><button class="btn pri" data-ga="${n}">Adicionar fonte</button></div>`).join(''):'<p class="note">Sem resultados.</p>'}
+function gRender(){const h=ghtml();['#gr','#gm'].forEach(s=>{const e=$(s);if(e)e.innerHTML=h})}
+function authHTML(){if(!fb)return `<div class="sec"><h2>Conta</h2><p class="note" style="margin:0">Para entrar com Google ou com email e senha e sincronizar as suas fontes, ligue o Firebase em Definições → Conta e sincronização.</p><div class="tool" style="margin:0"><button class="btn pri" data-go="set">Abrir Definições</button></div></div>`;if(user)return `<div class="sec"><h2>Conta</h2><div class="fl"><div><b>${esc(user.displayName||'Utilizador')}</b><small>${esc(user.email||'')}</small><small>Fontes, guardados e preferências sincronizados.</small></div><div class="row"><button class="btn" id="sy">Sincronizar agora</button><button class="btn" id="lo">Sair</button></div></div></div>`;return `<div class="sec"><h2>Entrar ou criar conta</h2><button class="btn pri" id="gg">Continuar com Google</button><label>Email<input class="f" id="em" type="email" autocomplete="email"></label><label>Senha<input class="f" id="pw" type="password" autocomplete="current-password"></label><div class="tool" style="margin:0"><button class="btn pri" id="si2">Entrar</button><button class="btn" id="su">Criar conta</button></div><div class="note" id="am"></div></div>`}
+function wireAuth(){const er=e=>{const a=$('#am');if(a)a.textContent={'auth/invalid-credential':'Email ou senha incorretos.','auth/email-already-in-use':'Este email já tem conta.','auth/weak-password':'A senha deve ter pelo menos 6 caracteres.','auth/invalid-email':'Email inválido.','auth/popup-closed-by-user':'Janela fechada antes de concluir.','auth/unauthorized-domain':'Domínio não autorizado no Firebase.'}[e.code]||e.message};const g=$('#gg');if(g)g.onclick=()=>fb.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(er);const a=$('#si2');if(a){a.onclick=()=>fb.signInWithEmailAndPassword($('#em').value,$('#pw').value).catch(er);$('#su').onclick=()=>fb.createUserWithEmailAndPassword($('#em').value,$('#pw').value).catch(er)}const o=$('#lo');if(o)o.onclick=()=>fb.signOut();const sy=$('#sy');if(sy)sy.onclick=pull}
+const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.append(s)});
+async function initFb(){if(!S.fb)return;try{for(const f of['app','auth','firestore'])await loadScript(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${f}-compat.js`);firebase.initializeApp(S.fb);fb=firebase.auth();db=firebase.firestore();fb.onAuthStateChanged(u=>{user=u;if(u){if(!S.prof.name&&u.displayName)S.prof.name=u.displayName;pull()}if(view==='me'||view==='home')render()})}catch(e){toast('Não foi possível ligar ao Firebase')}}
+let pt;function push(){if(!db||!user)return;clearTimeout(pt);pt=setTimeout(()=>db.collection('users').doc(user.uid).set({sources:S.sources.map(({id,name,origin,type,rss,on})=>({id,name,origin,type:type||'',rss:rss||'',on:on?1:0})),set:S.set,prof:S.prof,saved:S.saved,t:Date.now()}).catch(()=>{}),2000)}
+async function pull(){if(!db||!user)return;try{const d=await db.collection('users').doc(user.uid).get();if(!d.exists)return push();const r=d.data(),k=new Set(S.sources.map(s=>s.origin+(s.rss||'')));(r.sources||[]).forEach(s=>{if(!k.has(s.origin+(s.rss||'')))S.sources.push({id:s.id,name:s.name,origin:s.origin,on:s.on,...(s.type?{type:s.type}:{}),...(s.rss?{rss:s.rss}:{})})});S.saved={...r.saved,...S.saved};S.set={...S.set,...r.set};S.prof={...S.prof,...r.prof};persist();load();toast('Dados sincronizados')}catch(e){toast('Sincronização indisponível. Verifique as regras do Firestore.')}}
+// leitor
+function openRd(id,c){const p=getP(id);if(!p)return;if(!S.set.rd&&!c)return window.open(p.link,'_blank','noopener');
+ S.read[id]=Date.now();persist();const s=src(p.src);
+ $('#ro').href=p.link;$('#rhs').textContent=s?s.name:'';
+ $('#ra').innerHTML=`<div class="cm"><span class="sd" style="background:${col(s?s.name:'?')}"></span>${esc(s?s.name:'')}${p.cats[0]?`<span class="pill">${esc(p.cats[0])}</span>`:''}<span>${new Date(p.date).toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'})}</span>${p.by?`<span>${esc(p.by)}</span>`:''}<span>${p.rt} min</span></div><h1>${esc(p.title)}</h1>${p.img&&S.set.img?`<img class="hero" referrerpolicy="no-referrer" src="${esc(p.img)}" alt="" onerror="this.remove()">`:''}${p.vid&&!p.content?mediaEl(p.vid):''}<div class="bd">${p.content?clean(p.content):`<p>${esc(p.excerpt)}</p><p class="note">Texto completo não disponível aqui. Abra o original para continuar a ler.</p>`}</div><div class="tool" style="margin-top:24px"><button class="btn ${S.saved[id]?'on':''}" id="rs">${S.saved[id]?'Guardada':'Guardar'}</button><button class="btn" id="rsh">Partilhar</button></div>`;
+ $('#rs').onclick=()=>{toggleSave(id);openRdKeep(id)};$('#rsh').onclick=()=>share(p);$('#ra').scrollTop=0;$('#rd').scrollTop=0;if(!$('#rd').open)$('#rd').showModal();render()}
+const openRdKeep=id=>{const b=$('#rs');b.textContent=S.saved[id]?'Guardada':'Guardar';b.classList.toggle('on',!!S.saved[id])};
+function toggleSave(id){if(S.saved[id]){delete S.saved[id];toast('Removida dos guardados')}else{const p=getP(id);S.saved[id]={...p,content:'',at:Date.now()};toast('Guardada')}persist();render()}
+function share(p){if(navigator.share)navigator.share({title:p.title,url:p.link}).catch(()=>{});else navigator.clipboard.writeText(p.link).then(()=>toast('Ligação copiada'))}
+// eventos
+document.addEventListener('click',e=>{const t=e.target;
+ const nv=t.closest('#nav button');if(nv){view=nv.dataset.v;lim=30;render();return scrollTo({top:0})}
+ const b=t.closest('[data-go],[data-sf],[data-c],[data-t],[data-tg],[data-rm],[data-k],[data-hue],[data-e],[data-a],[data-per],[data-sort],[data-ov],[data-gu],[data-ga],[data-g]');
+ if(b){const d=b.dataset;
+  if(d.go){$('#rd').close();view=d.go;return render()}
+  if(d.sf!==undefined){sf=d.sf;cat='';lim=30;return render()}
+  if(d.c!==undefined){cat=d.c;lim=30;return render()}
+  if(d.t==='unread'){unread=!unread;return render()}
+  if(d.t==='more'){lim+=30;return render()}
+  if(d.t==='demo'){const n=Date.now(),H=36e5,D=[['Boane regista produção global de 48,6 mil milhões de meticais apesar dos impactos das cheias','Economia','O distrito apresentou o balanço da produção entre Janeiro e Setembro.','https://evidencias.co.mz/2026/11/28/boane-regista-producao-global-de-486-mil-milhoes-de-meticais-apesar-dos-impactos-das-cheias/',5],['Moçambique classifica 18 minerais para orientar investimento e industrialização','Economia','Nova lista governamental define os minerais estratégicos do país.','https://evidencias.co.mz/2026/11/28/mocambique-classifica-18-minerais-para-orientar-investimento-e-industrializacao/',9],['Governo promete pagar dívida de 81,4 mil milhões de meticais aos fornecedores a partir de 2027','Sociedade','O Executivo anunciou quando começará a pagar a dívida acumulada.','https://evidencias.co.mz/2026/11/26/governo-promete-pagar-divida-de-814-mil-milhoes-de-meticais-aos-fornecedores-a-partir-de-2027/',30],['Mais de 400 pessoas morreram na estrada nacional em nove meses','Sociedade','Dados sobre a sinistralidade na estrada nacional.','https://evidencias.co.mz/2026/11/25/mais-de-400-pessoas-morreram-na-estrada-nacional-em-nove-meses/',52]];posts=D.map(x=>norm({title:x[0],excerpt:x[2],link:x[3],date:n-x[4]*H,cats:[x[1]]},'s1'));toast('Exemplo com dados ilustrativos');return render()}
+  if(d.t==='all'){vis(pool()).forEach(p=>S.read[p.id]=S.read[p.id]||Date.now());persist();render();return toast('Tudo marcado como lido')}
+  if(d.t==='add'){$('#fs').textContent='';$('#fm').reset();gres=null;gq='';gRender();return $('#dlg').showModal()}
+  if(d.tg){const s=src(d.tg);s.on=s.on?0:1;persist();load();return}
+  if(d.rm){const s=src(d.rm);if(confirm(`Remover “${s.name}”?`)){S.sources=S.sources.filter(x=>x!==s);posts=posts.filter(p=>p.src!==s.id);persist();render()}return}
+  if(d.k){S.set[d.k]=isNaN(d.v)?d.v:+d.v;persist();render();if(d.k==='auto')sched();return}
+  if(d.g)return gsearch($('#q').value);if(d.gu)return window.open(gres.items[+d.gu].u,'_blank','noopener');if(d.ga){const it=gres.items[+d.ga];if(!$('#dlg').open)$('#dlg').showModal();$('#fu').value=it.u;$('#fn').value='';$('#fs').textContent='Confirme e carregue em “Verificar e adicionar”.';return}if(d.per){per=d.per;return render()}if(d.sort){sort=d.sort;return render()}if(d.ov){onlyVid=d.ov==='1';return render()}if(d.t==='fil'){fo=!fo;return render()}if(d.hue){S.set.hue=+d.hue;persist();return render()}
+  if(d.e){S.prof.emoji=d.e;persist();return render()}
+  if(d.a){const id=b.closest('[data-id]').dataset.id;if(d.a==='save')toggleSave(id);else if(d.a==='open')openRd(id);else share(getP(id));return}}
+ if(t.closest('.mv'))return;const c=t.closest('.card');if(c)openRd(c.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.target.classList&&e.target.classList.contains('card')&&e.key==='Enter')return openRd(e.target.dataset.id);
+ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();if($('#srw').style.display!=='none')$('#q').focus()}else if(e.key==='r')load(true)});
+$('#q').oninput=()=>{lim=30;render();};$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')gsearch($('#q').value)});document.addEventListener('change',e=>{if(e.target.id==='df'){df=e.target.value;render()}if(e.target.id==='dt'){dt=e.target.value;render()}});
+$('#rf').onclick=()=>load(true);$('#rc').onclick=()=>$('#rd').close();
+$('#th').onclick=()=>{const d=document.documentElement.dataset.t==='dark';S.set.theme=d?'light':'dark';persist();render()};
+$('#fx').onclick=()=>$('#dlg').close();$('#gb').onclick=()=>gsearch($('#gs').value);$('#gs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gsearch($('#gs').value)}});
+$('#file').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.sources))throw 0;S={...S,...j,prof:{...S.prof,...j.prof},set:{...S.set,...j.set}};persist();load();toast('Cópia importada')}catch(x){toast('Ficheiro inválido')}e.target.value=''};
+$('#fm').addEventListener('submit',async ev=>{ev.preventDefault();
+ let u=$('#fu').value.trim();if(/^@[\w.]+$/.test(u))u='https://x.com/'+u.slice(1);if(!/^https?:/.test(u))u='https://'+u;let url;try{url=new URL(u)}catch(e){return $('#fs').textContent='Endereço inválido.'}
+ const R=resolve(u,url),isFeed=!!R.rss||/\/feed|\.xml|\.rss|atom/i.test(url.pathname),o=url.origin;if(R.rss)u=R.rss;
+ if(S.sources.some(s=>s.origin===o&&(!isFeed||s.rss===u))){return $('#fs').textContent='Esta fonte já foi adicionada.'}
+ const s={id:'s'+Date.now(),name:$('#fn').value.trim()||R.name||url.hostname.replace(/^www\./,'').split('.')[0].replace(/^./,c=>c.toUpperCase()),origin:o,on:1};if(isFeed){s.type='rss';s.rss=u}
+ $('#fb').disabled=true;$('#fs').textContent='A verificar a fonte…';
+ try{const l=await fetchSrc(s);if(!l.length)throw new Error('Sem artigos');S.sources.push(s);cnt[s.id]=l.length;posts=[...l,...posts].sort((a,b)=>b.date-a.date);persist();$('#dlg').close();render();toast(`Fonte adicionada: ${l.length} artigos`)}
+ catch(e){$('#fs').textContent='Não foi possível ler esta fonte. Confirme o endereço ou use o endereço do feed RSS do site.'}
+ $('#fb').disabled=false});
+let tm;function sched(){clearInterval(tm);if(S.set.auto)tm=setInterval(()=>{if(document.visibilityState==='visible')load()},S.set.auto*60000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-stamp>3e4)load()});addEventListener('online',()=>load());initFb();sched();render();load();tick();loadWx();setInterval(tick,15e3);setInterval(loadWx,9e5);setInterval(()=>{if(!document.hidden&&view==='home'&&isDesp())loadSc()},3e4);
+})();
+</script>
+</body>
+</html>
