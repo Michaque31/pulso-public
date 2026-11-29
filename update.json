@@ -1,7 +1,7 @@
 {
-  "versionCode": 20,
-  "versionName": "1.0.20",
+  "versionCode": 24,
+  "versionName": "1.0.24",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "9021f9cacc3d5f898da1122a796ec5ce78b6abbdf70a8269ce0baa0c8eb2ad8e",
+  "sha256": "35ab2e185b6edcc324c295c29e6ed8e3a572569e05dc22ca41e0280a5e4fe93d",
   "releaseNotes": "Melhorias e correções do Pulso."
 }
