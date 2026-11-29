@@ -143,11 +143,11 @@ async function fetchSrc(s){
  return j.items.map(i=>norm({title:i.title,excerpt:i.description,content:i.content,link:i.link,date:new Date((i.pubDate||'').replace(' ','T')+'Z').getTime()||Date.now(),img:i.thumbnail||(i.enclosure&&i.enclosure.link)||((/<img[^>]+src=["']([^"']+)/i.exec(i.content||i.description||''))||[])[1],cats:i.categories,by:i.author},s.id))}
 async function load(manual){
  if(loading)return;const on=S.sources.filter(s=>s.on);if(!on.length){posts=[];render();return}
- loading=true;errs={};$('#rf').classList.add('spin');if(!posts.length)render();
+ loading=true;errs={};document.querySelector('.logo')?.classList.toggle('loading',loading);if(!posts.length)render();
  const res=await Promise.all(on.map(async s=>{try{const l=await fetchSrc(s);cnt[s.id]=l.length;return l}catch(e){errs[s.id]=/fetch|network|load failed/i.test(e.message||'')?'Sem acesso ao site a partir deste ambiente. Teste no GitHub Pages, ou o site bloqueia leitura externa.':(e.message||'Erro de ligação');return[]}}));
  const fresh=res.flat(),had=new Set(posts.map(p=>p.id)),nw=fresh.filter(p=>!had.has(p.id)).length,ids=new Set(fresh.map(p=>p.id)),keep=posts.filter(p=>!ids.has(p.id)&&!errs[p.src]&&src(p.src)&&src(p.src).on);
  if(fresh.length||!Object.keys(errs).length)posts=[...fresh,...keep].sort((a,b)=>b.date-a.date);
- stamp=Date.now();loading=false;$('#rf').classList.remove('spin');persist();
+ stamp=Date.now();loading=false;document.querySelector('.logo')?.classList.toggle('loading',loading);persist();
  try{localStorage.setItem(CK,JSON.stringify({t:stamp,posts:posts.slice(0,80).map(p=>({...p,content:''}))}))}catch(e){}
  const n=Object.keys(errs).length;if((['home','saved','videos'].includes(view)&&(nw||manual||n||!had.size))||(view==='set'&&(manual||n)))render();if(n)toast(`${n} fonte(s) com erro. Veja em Definições.`);else if(nw&&had.size)toast(nw===1?'1 nova notícia':`${nw} novas notícias`);else if(manual)toast('Feed atualizado');
 }
