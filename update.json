@@ -1,9 +1,9 @@
 {
-  "versionCode": 50,
-  "versionName": "1.0.50",
+  "versionCode": 52,
+  "versionName": "1.0.52",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "59b22dd7ed7ab26dfbaf6a2b64337dbbeeb5bcdfb7e3faff36abbb69a4c04151",
-  "size": 4959368,
+  "sha256": "d312ba2b627bdfb7796692525504da0aab0069673515878b8d5b339fcc259ffd",
+  "size": 4959392,
   "releaseNotes": [
     "Corrigido o ciclo infinito na abertura do aplicativo",
     "Abertura animada logo no primeiro instante",
