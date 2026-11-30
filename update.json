@@ -1,14 +1,14 @@
 {
-  "versionCode": 33,
-  "versionName": "1.0.33",
+  "versionCode": 35,
+  "versionName": "1.0.35",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "6a234704b056c8716db0a981d431a548d3b8b3a3860237999e49829f8ebc6c8b",
-  "size": 4953673,
+  "sha256": "878003b8a8b08975d58d64a41f1264438b028c43a52ffb5f9fe5a4a1fba7e164",
+  "size": 4954733,
   "releaseNotes": [
+    "Abertura com a animação do símbolo logo no primeiro instante",
     "Corrigido o ciclo infinito na abertura do aplicativo",
-    "Abertura animada logo no primeiro instante",
-    "Download de atualizações com barra de progresso real e botão Instalar no fim",
-    "Proteção no arranque: se algo falhar, o Pulso oferece tentar novamente",
-    "Filtro de notícias repetidas entre fontes"
+    "Imagens do feed mais fiáveis: recupera fotos do texto e tenta de novo quando falham",
+    "Vídeos do YouTube com miniatura, toque para reproduzir e botão Abrir no YouTube",
+    "Download de atualizações com barra de progresso real e botão Instalar no fim"
   ]
 }
