@@ -1,14 +1,13 @@
 {
-  "versionCode": 67,
-  "versionName": "1.0.67",
+  "versionCode": 71,
+  "versionName": "1.0.71",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "0a10481aa387fc97ce28e0aaca7c7f7d46d975d2c1c47c2b52b9bdfe7a0c6570",
-  "size": 72699575,
+  "sha256": "6d3210543455b4546e6527950245f2220de90e73b82e08c34ae3e1c0bb5bcfa2",
+  "size": 72708095,
   "releaseNotes": [
-    "Corrigido o ciclo infinito na abertura do aplicativo",
-    "Abertura animada logo no primeiro instante",
-    "Download de atualizações com barra de progresso real e botão Instalar no fim",
-    "Proteção no arranque: se algo falhar, o Pulso oferece tentar novamente",
-    "Filtro de notícias repetidas entre fontes"
+    "Nova secção Desporto: jogos em direto, calendário por dia, classificações e as suas equipas",
+    "Tradução: os idiomas só são descarregados quando você escolher, numa página mais organizada",
+    "Sincronização automática e silenciosa de fontes, definições, guardados e equipas",
+    "Atualização do feed ao puxar com a linha que atravessa o ecrã"
   ]
 }
