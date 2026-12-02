@@ -1,9 +1,9 @@
 {
-  "versionCode": 90,
-  "versionName": "1.0.90",
+  "versionCode": 92,
+  "versionName": "1.0.92",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "515faac3a47fb73073765d56ff82b23db37a36852d9f362435683fc9da426759",
-  "size": 72710847,
+  "sha256": "ae59dba3600e238c6bb22590aa77119137579f2b923e12e61a15239eafe7e125",
+  "size": 72711003,
   "releaseNotes": [
     "Nova secção Desporto: jogos em direto, calendário por dia, classificações e as suas equipas",
     "Tradução: os idiomas só são descarregados quando você escolher, numa página mais organizada",
