@@ -1,9 +1,9 @@
 {
-  "versionCode": 120,
-  "versionName": "1.0.120",
+  "versionCode": 152,
+  "versionName": "1.0.152",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "859cf626d1e6b62375beadd8a1765c6e689672f5db88bb9e49c09299688f77a6",
-  "size": 73468569,
+  "sha256": "4b42969e885ccb1ed1d955a7847028db4ed0e2a76bf249f1e90d7e5ba8bfdd8e",
+  "size": 73519569,
   "releaseNotes": [
     "Centro desportivo focado exclusivamente em futebol.",
     "Centro de futebol reforçado: jogos, resultados, calendários, classificações e perfis das equipas.",
