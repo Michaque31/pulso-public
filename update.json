@@ -1,16 +1,18 @@
 {
-  "versionCode": 107,
-  "versionName": "1.0.107",
+  "versionCode": 109,
+  "versionName": "1.0.109",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "c6c93008dccd8428d862035cb149fc1750160156b6f27600a2d377c48607f985",
-  "size": 72716899,
+  "sha256": "b866af4273b65ed1338e62802787fba1a0e478f6dab8761029a438056d95aa8c",
+  "size": 73468477,
   "releaseNotes": [
-    "Nova secção Desporto: jogos em direto, calendário por dia, classificações e as suas equipas",
-    "Tradução: os idiomas só são descarregados quando você escolher, numa página mais organizada",
-    "Sincronização automática e silenciosa de fontes, definições, guardados e equipas",
-    "Atualização do feed ao puxar com a linha que atravessa o ecrã",
-    "Pesquisa de equipas ampliada com mais ligas e clubes internacionais.",
-    "Correção: modelos de tradução só são descarregados manualmente nas Definições.",
-    "Novos temas de aparência: Dark AMOLED e Liquid Glass com superfícies translúcidas e desfoque."
+    "Centro desportivo focado exclusivamente em futebol.",
+    "Centro de futebol reforçado: jogos, resultados, calendários, classificações e perfis das equipas.",
+    "Directório de clubes ampliado, incluindo os 14 participantes do Moçambola 2026; quando a fonte gratuita não disponibiliza dados de jogos, o Pulso informa essa limitação.",
+    "Três widgets Android: últimas notícias, resultados de futebol e equipas favoritas.",
+    "Assistente IA simplificado para Gemini online; removido o modelo offline de 614 MB e o respectivo download.",
+    "Tradução e pacotes de idiomas continuam sob controlo manual do utilizador.",
+    "Notificações de notícias importantes, última hora, futebol e resumo diário.",
+    "Sincronização de fontes, definições, favoritos e widgets em segundo plano.",
+    "A remoção do modelo offline inclui o cancelamento de downloads antigos e a limpeza do ficheiro legado na primeira abertura da nova versão."
   ]
 }
