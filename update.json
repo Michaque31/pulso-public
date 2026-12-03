@@ -1,17 +1,18 @@
 {
-  "versionCode": 113,
-  "versionName": "1.0.113",
+  "versionCode": 120,
+  "versionName": "1.0.120",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "f26391f7da64ceab66d3e69be16d86890b639224e0dc4c268977faaf0b1503bc",
-  "size": 73492789,
+  "sha256": "859cf626d1e6b62375beadd8a1765c6e689672f5db88bb9e49c09299688f77a6",
+  "size": 73468569,
   "releaseNotes": [
-    "Definições reparadas: a página volta a abrir e todas as secções estão acessíveis.",
-    "Widgets Android redesenhados: cantos arredondados, layout profissional, toque abre a secção certa e cada manchete abre a notícia.",
-    "Notificações: configuração completa nas Definições, canal de alta prioridade para notícias e futebol, e resumo matinal às 08:00 com as 5 principais notícias.",
-    "Assistente IA: resumo do dia na página inicial, resumo da notícia no leitor e perguntas à IA sobre o texto (Gemini).",
-    "Feed: vídeos com miniatura e reprodução ao toque, como num leitor de vídeo moderno.",
-    "Desporto: secção totalmente reorganizada ao estilo SofaScore — jogos agrupados por competição, direto em destaque, classificações com zonas e equipas favoritas a negrito, estatísticas comparativas e relato por jogada.",
-    "Idiomas e tradução passou para uma secção própria nas Definições, fora da Aparência.",
-    "Correção estrutural: ícones em falta já não bloqueiam nenhuma página do aplicativo."
+    "Centro desportivo focado exclusivamente em futebol.",
+    "Centro de futebol reforçado: jogos, resultados, calendários, classificações e perfis das equipas.",
+    "Directório de clubes ampliado, incluindo os 14 participantes do Moçambola 2026; quando a fonte gratuita não disponibiliza dados de jogos, o Pulso informa essa limitação.",
+    "Três widgets Android: últimas notícias, resultados de futebol e equipas favoritas.",
+    "Assistente IA simplificado para Gemini online; removido o modelo offline de 614 MB e o respectivo download.",
+    "Tradução e pacotes de idiomas continuam sob controlo manual do utilizador.",
+    "Notificações de notícias importantes, última hora, futebol e resumo diário.",
+    "Sincronização de fontes, definições, favoritos e widgets em segundo plano.",
+    "A remoção do modelo offline inclui o cancelamento de downloads antigos e a limpeza do ficheiro legado na primeira abertura da nova versão."
   ]
 }
