@@ -1,0 +1,22 @@
+name: Temporary Pulso ZIP audit transfer
+on:
+  push:
+    branches: [audit/zip-transfer]
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and preserve uploaded ZIP
+        run: |
+          set -euo pipefail
+          test -s 'atualizações/pulso-main-corrigido.zip'
+          unzip -t 'atualizações/pulso-main-corrigido.zip'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pulso-uploaded-zip
+          path: atualizações/pulso-main-corrigido.zip
+          if-no-files-found: error
+          retention-days: 1
