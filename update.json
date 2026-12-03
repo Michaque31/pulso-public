@@ -1,18 +1,19 @@
 {
-  "versionCode": 1179,
-  "versionName": "1.0.179",
+  "versionCode": 1245,
+  "versionName": "1.0.245",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "3f5dc1ded62950808da7dfc52f31e833caa3b516721dff2db77a2a3ea0624f3d",
-  "size": 36164613,
+  "sha256": "3240cebed3376527550189505ca89cd562d859e369530872aee4ee3110b0c091",
+  "size": 36172861,
   "releaseNotes": [
-    "Centro desportivo focado exclusivamente em futebol.",
-    "Centro de futebol reforçado: jogos, resultados, calendários, classificações e perfis das equipas.",
-    "Directório de clubes ampliado, incluindo os 14 participantes do Moçambola 2026; quando a fonte gratuita não disponibiliza dados de jogos, o Pulso informa essa limitação.",
-    "Três widgets Android: últimas notícias, resultados de futebol e equipas favoritas.",
-    "Assistente IA simplificado para Gemini online; removido o modelo offline de 614 MB e o respectivo download.",
-    "Tradução e pacotes de idiomas continuam sob controlo manual do utilizador.",
-    "Notificações de notícias importantes, última hora, futebol e resumo diário.",
+    "Centro desportivo com futebol e basquetebol: jogos, resultados, calendários, classificações, perfis de equipas e jogadores quando a fonte disponibiliza os dados.",
+    "Directório de clubes moçambicanos, incluindo os participantes do Moçambola; a cobertura ESPN ainda não fornece resultados, calendário ou classificações verificadas da competição.",
+    "Três widgets Android: últimas notícias, resultados e equipas favoritas.",
+    "Assistente Gemini online para briefing diário, perguntas sobre o feed e resumos de artigos.",
+    "Idioma da interface e tradução automática reunidos numa secção própria, separados de Aparência.",
+    "Pré-visualizações de vídeo com carregamento do leitor apenas após toque.",
+    "Preferências de notificações e registo FCM do dispositivo. O envio remoto automático depende de um backend FCM ainda não configurado.",
     "Sincronização de fontes, definições, favoritos e widgets em segundo plano.",
-    "A remoção do modelo offline inclui o cancelamento de downloads antigos e a limpeza do ficheiro legado na primeira abertura da nova versão."
+    "Removido o modelo de IA offline legado e a limpeza do respectivo ficheiro e downloads antigos na primeira abertura.",
+    "Layouts XML dos três widgets corrigidos para compilação Android."
   ]
 }
