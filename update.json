@@ -1,9 +1,9 @@
 {
-  "versionCode": 1254,
-  "versionName": "1.0.254",
+  "versionCode": 1267,
+  "versionName": "1.0.267",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "527d2e423424859dc98e9cc4d880d13ce667f78271854997b432d14ef8f77163",
-  "size": 36135773,
+  "sha256": "59f2923ccfff5515833b69e63e678759bc2efc898109e7e9627e8d406412412d",
+  "size": 36140037,
   "releaseNotes": [
     "Centro desportivo com futebol e basquetebol: jogos, resultados, calendários, classificações, perfis de equipas e jogadores quando a fonte disponibiliza os dados.",
     "Directório de clubes moçambicanos, incluindo os participantes do Moçambola; a cobertura ESPN ainda não fornece resultados, calendário ou classificações verificadas da competição.",
