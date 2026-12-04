@@ -1,8 +1,8 @@
 {
-  "versionCode": 1251,
-  "versionName": "1.0.251",
+  "versionCode": 1254,
+  "versionName": "1.0.254",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "7ec5af7b24d3f3b64c5cfd50bec7fab4691eec39b0310a240959e7e3ed397491",
+  "sha256": "527d2e423424859dc98e9cc4d880d13ce667f78271854997b432d14ef8f77163",
   "size": 36135773,
   "releaseNotes": [
     "Centro desportivo com futebol e basquetebol: jogos, resultados, calendários, classificações, perfis de equipas e jogadores quando a fonte disponibiliza os dados.",
