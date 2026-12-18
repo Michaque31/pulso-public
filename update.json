@@ -1,8 +1,8 @@
 {
-  "versionCode": 1267,
-  "versionName": "1.0.267",
+  "versionCode": 1269,
+  "versionName": "1.0.269",
   "apkUrl": "https://github.com/Michaque31/pulso-public/releases/download/pulso-latest/app-release.apk",
-  "sha256": "59f2923ccfff5515833b69e63e678759bc2efc898109e7e9627e8d406412412d",
+  "sha256": "220824a1a00178179bcb1dedc2111dd97b9de1e3901da73713f6caf4c92c8021",
   "size": 36140037,
   "releaseNotes": [
     "Centro desportivo com futebol e basquetebol: jogos, resultados, calendários, classificações, perfis de equipas e jogadores quando a fonte disponibiliza os dados.",
@@ -14,6 +14,7 @@
     "Preferências de notificações e registo FCM do dispositivo. O envio remoto automático depende de um backend FCM ainda não configurado.",
     "Sincronização de fontes, definições, favoritos e widgets em segundo plano.",
     "Removido o modelo de IA offline legado e a limpeza do respectivo ficheiro e downloads antigos na primeira abertura.",
-    "Layouts XML dos três widgets corrigidos para compilação Android."
+    "Layouts XML dos três widgets corrigidos para compilação Android.",
+    "Leitura integral automática de notícias dentro do Pulso, com cache local e fallback para o excerto RSS quando a fonte não disponibiliza o artigo completo."
   ]
 }
